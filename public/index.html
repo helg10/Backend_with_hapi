@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8">
+    <title>My resume</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .accent-text {
+        font-weight: bold;
+        color: #8c532b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="resume-container">
+      
+      <!-- Кнопка ручного перемикання теми -->
+      <div style="display: flex; justify-content: flex-end; width: 100%;">
+        <button id="theme-toggle">🌙 Нічний режим</button>
+      </div>
+
+      <header>
+        <h1
+          style="
+            display: block;
+            font-size: larger;
+            text-align: center;
+            padding: 14px;
+            border: 3px solid rgb(181, 154, 20);
+            border-radius: 10px;
+            background-color: rgb(159, 112, 79);
+            color: #ffffff;
+          "
+        >
+          Котяша Олега
+        </h1>
+      </header>
+      
+      <main style="display: flex; flex-direction: column; gap: 20px;">
+        <section id="experience" class="section-card">
+          <h2>Досвід програмування</h2>
+          <p>
+            <span class="accent-text">Python</span> вивчав ще зі школи та
+            протягом семестру в університеті, а також самостійно на сайті
+            codewars. <br />
+            Написав програми для шифрування тексту, роботи з лог-файлами,
+            скрипти, працював з бібліотеками numpy. <br />
+            Продовжую вивчати Python самостійно та в рамках дисципліни
+            "Програмування скриптовими мовами". <br />
+            <br />
+            <span class="accent-text">C#</span> — вивчав протягом 2 семестру,
+            освоїв синтаксис та написав декілька простеньких програм з
+            принципами ооп. <br /><br />
+            Вивчаю <span class="accent-text">Rust</span>. <br />
+            Брав участь у хакатоні:
+            <a
+              href="https://github.com/erorr-404/Larp-Team-BEST-HACKath0n"
+              target="_blank"
+              title="Git-репозиторій"
+              >Git</a>
+          </p>
+        </section>
+
+        <section id="IDE`s" class="section-card">
+          <h2>Середовище програмування</h2>
+          <ul>
+            <li><em>Vs code</em></li>
+            <li><em>Zed</em></li>
+            <li><em>Pycharm</em></li>
+          </ul>
+        </section>
+
+        <section id="edu" class="section-card">
+          <h2>Навчання та освіта</h2>
+          <p>
+            Навчаюся на 2 курсі в ІКТА Національного університету "Львівська
+            Політехніка" на спеціальності<br />
+            <a
+              href="https://directory-new.lpnu.ua/majors/subject/ikta/6.F5.00.01/8/2025/ua/full/6/22860"
+              target="_blank"
+              title="Моя навчальна програма"
+            >
+              <b>"Кібербезпека та захист інформації (F5)"</b></a>
+          </p>
+          <p>
+            Закінчив курс <span>Linux network administration</span> від компанії
+            <em>PortaOne</em>
+          </p>
+        </section>
+
+        <!-- Секція для відгуків (отриманих через Fetch API) -->
+        <section id="reviews" class="section-card">
+          <h2>Відгуки роботодавців</h2>
+          <div id="reviews-container">Завантаження відгуків...</div>
+        </section>
+
+        <section id="contacts" class="section-card">
+          <h2>Контактна інформація</h2>
+          <button id="open-modal-btn" type="button">Написати мені</button>
+          <address>
+            <a
+              href="mailto:oleh.kotiash.kb.2025@lpnu.ua"
+              target="_blank"
+              title="mailto:oleh.kotiash.kb.2025@lpnu.ua"
+              >Email</a>
+            <a
+              href="https://www.linkedin.com/me?trk=p_mwlite_feed-secondary_nav"
+              title="Посилання на LinkedIn"
+              target="_blank"
+              >LinkedIn</a>
+          </address>
+        </section>
+      </main>
+
+      <!-- Футер для системної інформації з localStorage -->
+      <footer style="text-align: center; border-top: 1px solid #f0e6dc; padding-top: 15px; margin-top: 10px;">
+        <div id="sys-info" style="font-size: 10px; color: #666; font-family: monospace; display: flex; flex-direction: column; gap: 4px;"></div>
+      </footer>
+    </div>
+
+    <!-- Модальне вікно форми зворотного зв'язку -->
+    <div id="contact-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <button id="close-modal" class="close-btn">&times;</button>
+        <h3 style="margin-bottom: 10px; font-size: 1.2rem;" class="modal-title">Зворотний зв'язок</h3>
+        <p style="font-size: 12px; margin-bottom: 15px;" class="modal-desc">
+          Ви перебуваєте на сайті вже більше хвилини. Заповніть форму.
+        </p>
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 10px;">
+          <div>
+            <label style="display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px;">Ім'я</label>
+            <input type="text" name="name" required maxlength="100" class="modal-input" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px;">Email</label>
+            <input type="email" name="email" required maxlength="254" class="modal-input" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px;">Тема</label>
+            <input type="text" name="subject" required maxlength="150" class="modal-input" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px;">Оцінка (від 1 до 5)</label>
+            <input type="number" name="rating" min="1" max="5" step="1" required class="modal-input" />
+          </div>
+          <div>
+            <label style="display: block; font-size: 11px; font-weight: 600; margin-bottom: 3px;">Повідомлення</label>
+            <textarea name="message" rows="3" required maxlength="2000" class="modal-input"></textarea>
+          </div>
+          <div id="form-status" style="font-size: 12px; min-height: 16px;"></div>
+          <button type="submit" class="submit-btn">Надіслати</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
